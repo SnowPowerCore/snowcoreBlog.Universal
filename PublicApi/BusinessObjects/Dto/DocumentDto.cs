@@ -1,4 +1,4 @@
-namespace snowcoreBlog.PublicApi.BusinessObjects.Dto;
+﻿namespace snowcoreBlog.PublicApi.BusinessObjects.Dto;
 
 /// <summary>
 /// Metadata of a stored document as returned by the Documents service.
@@ -25,6 +25,13 @@ public class DocumentDto
 
     /// <summary>Absolute URL to download the binary content.</summary>
     public string DownloadUrl { get; set; } = string.Empty;
+
+    /// <summary>
+    /// Never-expiring short URL of the document (created backend-side by the
+    /// UrlShortener service during upload). Empty for lookups that do not
+    /// shorten (e.g. by-checksum metadata reads).
+    /// </summary>
+    public string ShortUrl { get; set; } = string.Empty;
 
     public Dictionary<string, string>? Metadata { get; set; }
 

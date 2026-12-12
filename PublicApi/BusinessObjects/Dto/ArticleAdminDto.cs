@@ -21,5 +21,12 @@ public record ArticleAdminDto
 
     public DateTimeOffset? PublishedAt { get; init; }
 
+    public ArticleReviewStatusDto ReviewStatus { get; init; } = ArticleReviewStatusDto.Draft;
+
+    // Admin decision note (rejection reason / approval note) shown to the author.
+    public string? ReviewComment { get; init; }
+
+    public DateTimeOffset? SubmittedForReviewAt { get; init; }
+
     public bool IsPublished => PublishedAt is not null;
 }

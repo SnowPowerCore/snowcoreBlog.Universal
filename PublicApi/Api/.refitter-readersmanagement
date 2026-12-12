@@ -21,7 +21,12 @@
     "VerifyOneTimeCode": "IApiResponse<ApiResponse>",
     "SetupAuthenticator": "IApiResponse<ApiResponse>",
     "RequestAssertionOptions": "IApiResponse<ApiResponse>",
-    "RequestAttestationOptions": "IApiResponse<ApiResponse>"
+    "RequestAttestationOptions": "IApiResponse<ApiResponse>",
+    "GetReaderNtfyTopic": "IApiResponse<ApiResponse>",
+    "SetReaderNtfyTopic": "IApiResponse<ApiResponse>",
+    "SendReaderTestPush": "IApiResponse<ApiResponse>",
+    "GetReaderProfile": "IApiResponse<ApiResponse>",
+    "UpdateReaderProfile": "IApiResponse<ApiResponse>"
   },
   "generateOperationHeaders": true,
   "typeAccessibility": "Public",

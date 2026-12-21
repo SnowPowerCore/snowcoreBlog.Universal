@@ -1,4 +1,6 @@
+using System.Runtime.Serialization;
 using MemoryPack;
+using MessagePack;
 
 namespace snowcoreBlog.PublicApi.BusinessObjects.Dto;
 
@@ -8,10 +10,10 @@ namespace snowcoreBlog.PublicApi.BusinessObjects.Dto;
 /// </summary>
 /// <param name="Status">Coarse availability status (idle/checking/available/taken/invalid).</param>
 /// <param name="CheckedAt">UTC timestamp the underlying check was performed; null while pending.</param>
-[MemoryPackable]
+[DataContract, MemoryPackable]
 public sealed partial record AuthorDisplayNameAvailability(
-    AuthorDisplayNameAvailabilityStatus Status,
-    DateTimeOffset? CheckedAt = null)
+    [property: DataMember(Order = 0), Key(0)] AuthorDisplayNameAvailabilityStatus Status,
+    [property: DataMember(Order = 1), Key(1)] DateTimeOffset? CheckedAt = null)
 {
     public static readonly AuthorDisplayNameAvailability Idle =
         new(AuthorDisplayNameAvailabilityStatus.Idle);

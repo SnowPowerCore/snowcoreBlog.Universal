@@ -1,5 +1,5 @@
 {
-  "openApiPath": "https://localhost/api/legaldocuments/openapi/v1.json",
+  "openApiPath": "https://localhost/api/legal/openapi/v1.json",
   "namespace": "snowcoreBlog.PublicApi.Api",
   "naming": {
     "useOpenApiTitle": true

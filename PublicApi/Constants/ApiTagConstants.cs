@@ -13,4 +13,5 @@ public sealed class ApiTagConstants
     public const string Administration = nameof(Administration);
     public const string Stripe = nameof(Stripe);
     public const string Consent = nameof(Consent);
+    public const string LegalDocuments = nameof(LegalDocuments);
 }

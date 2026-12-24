@@ -12,6 +12,8 @@ public record CreateArticleDto
     public string? Excerpt { get; init; }
     // SEO meta description; null = fall back to Excerpt.
     public string? MetaDescription { get; init; }
+    // Language (BCP-47-ish, free-form) the content is written in; null/empty = English.
+    public string? LanguageCode { get; init; }
     // Optional list of author user ids. If omitted, the caller's user id will be used as the sole author.
     public Guid[]? Authors { get; init; }
 }

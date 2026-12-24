@@ -21,4 +21,6 @@ public record ArticleDto
     public string? Excerpt { get; init; }
     // Latest snapshot SEO meta description; null = fall back to Excerpt.
     public string? MetaDescription { get; init; }
+    // Language of the content actually returned (translation found → that language; otherwise the article's original language).
+    public string? Language { get; init; }
 }

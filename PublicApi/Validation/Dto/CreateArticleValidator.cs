@@ -41,6 +41,12 @@ public sealed class CreateArticleValidator : AbstractValidator<CreateArticleDto>
         RuleForEach(x => x.Authors)
             .NotEqual(Guid.Empty)
             .When(x => x.Authors is not default(Guid[]));
+
+        RuleFor(x => x.LanguageCode)
+            .Matches("^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$")
+            .MaximumLength(16)
+            .When(x => !string.IsNullOrWhiteSpace(x.LanguageCode))
+            .WithMessage("LanguageCode must be a valid BCP-47 language tag (e.g. 'en', 'tr', 'pt-BR')");
     }
 
     private static bool BeAValidUrl(string? url)

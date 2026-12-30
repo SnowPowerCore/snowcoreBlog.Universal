@@ -47,6 +47,35 @@ public sealed class CreateArticleValidator : AbstractValidator<CreateArticleDto>
             .MaximumLength(16)
             .When(x => !string.IsNullOrWhiteSpace(x.LanguageCode))
             .WithMessage("LanguageCode must be a valid BCP-47 language tag (e.g. 'en', 'tr', 'pt-BR')");
+
+        RuleFor(x => x.Translations)
+            .Must(translations => translations is default(CreateArticleTranslationDto[])
+                || translations.Select(t => t.LanguageCode.Trim().ToLowerInvariant()).Distinct().Count() == translations.Length)
+            .When(x => x.Translations is not default(CreateArticleTranslationDto[]))
+            .WithMessage("Each translation must use a distinct language code");
+
+        RuleForEach(x => x.Translations)
+            .ChildRules(translation =>
+            {
+                translation.RuleFor(t => t.LanguageCode)
+                    .NotEmpty()
+                    .Matches("^[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*$")
+                    .MaximumLength(16)
+                    .WithMessage("LanguageCode must be a valid BCP-47 language tag (e.g. 'en', 'tr', 'pt-BR')");
+                translation.RuleFor(t => t.Title)
+                    .NotEmpty()
+                    .MinimumLength(5)
+                    .MaximumLength(200);
+                translation.RuleFor(t => t.Markdown)
+                    .NotEmpty()
+                    .MinimumLength(30);
+                translation.RuleFor(t => t.Excerpt)
+                    .MaximumLength(500)
+                    .When(t => !string.IsNullOrWhiteSpace(t.Excerpt));
+                translation.RuleFor(t => t.MetaDescription)
+                    .MaximumLength(300)
+                    .When(t => !string.IsNullOrWhiteSpace(t.MetaDescription));
+            });
     }
 
     private static bool BeAValidUrl(string? url)
